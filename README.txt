@@ -31,4 +31,4 @@ Keep the local server window open. Press Ctrl+C to stop the server.
 Restarting the server clears rooms and results.
 
 Downloads and updates
-  https://github.com/m4r1ng/virage-kart-play/releases/latest
+  https://github.com/m4r1ng/virage-kart-play

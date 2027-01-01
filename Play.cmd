@@ -31,7 +31,7 @@ popd
 exit /b %rc%
 :NoNode
 echo Download the Windows x64 package or install Node.js 24.
-echo https://github.com/m4r1ng/virage-kart-play/releases/latest
+echo https://github.com/m4r1ng/virage-kart-play
 goto Failed
 :Missing
 echo Extract the entire ZIP and run Play.cmd from the Virage folder.
