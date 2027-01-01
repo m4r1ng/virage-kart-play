@@ -1,36 +1,52 @@
-# Virage · Kart Club
+<h1 align="center">Virage · Kart Club</h1>
 
-Race with up to 14 drivers. Play solo against bots, invite friends over a local network or [play together online](https://virage-kart.onrender.com/).
+<p align="center">
+  <strong><a href="https://virage-kart.onrender.com/">▶ Play online</a></strong> &nbsp; · &nbsp;
+  <strong><a href="https://github.com/m4r1ng/virage-kart-play/archive/refs/heads/windows-x64-2.0.6.zip">Download for Windows x64</a></strong> &nbsp; · &nbsp;
+  <a href="https://github.com/m4r1ng/virage-kart-play/raw/refs/heads/downloads-2.0.6/Virage-2.0.6-Node.zip">Download for Node.js</a>
+</p>
 
-## [Download for Windows x64 · ZIP · 42.9 MB](https://github.com/m4r1ng/virage-kart-play/archive/refs/heads/windows-x64-2.0.6.zip)
+<p align="center">Version 2.0.6 &nbsp; · &nbsp; 1–14 players &nbsp; · &nbsp; 7 game modes &nbsp; · &nbsp; 20 languages</p>
 
-**Version 2.0.6** includes the Windows runtime. You’ll need Windows 10 or 11 x64 and a browser with WebGL 2. The downloads on this page include all 20 languages. The older 2.0.5 release uses Russian.
+[![Virage · Kart Club — Fox in the Spark kart on the starting grid at Pirate Bay](media/virage-kart-club.png)](https://virage-kart.onrender.com/)
 
-1. Extract the entire ZIP and open the extracted **virage-kart-play-windows-x64-2.0.6** folder.
-2. Double-click **Play.cmd** and leave the server window open. The first launch verifies and unpacks the included runtime offline. If the game doesn’t open, visit [127.0.0.1:8087](http://127.0.0.1:8087/).
-3. Select **Create room**, enter a name, choose a track and start the race.
+Drift through the streets of Neon Metropolis, dodge cannon fire in Pirate Bay and glide between the Sky Islands. Race your friends in a Grand Prix, take on bots in Arena Battle or practice a tricky corner on your own.
 
-![A race through Neon Metropolis](dist/client/tracks/0.webp)
+## Start a race
 
-## Choose your language
+| Where to play | How to start |
+| --- | --- |
+| **[Play online](https://virage-kart.onrender.com/)** | Open the game, choose **Create room** and share the invite link or room code. Friends can join from another network. |
+| **[Windows x64 · 42.9 MB](https://github.com/m4r1ng/virage-kart-play/archive/refs/heads/windows-x64-2.0.6.zip)** | Extract the entire ZIP and open **virage-kart-play-windows-x64-2.0.6**. Double-click **Play.cmd**. The first launch unpacks the included runtime offline. |
+| **[Node.js · 2.7 MB](https://github.com/m4r1ng/virage-kart-play/raw/refs/heads/downloads-2.0.6/Virage-2.0.6-Node.zip)** | Install [Node.js 24](https://nodejs.org/) and extract the ZIP. In the **Virage** folder, run `sh Play.sh` on macOS or Linux, or open **Play.cmd** on Windows. |
 
-The game starts in English. Use the globe on the main menu or **Settings → Language**. Your browser remembers your choice. The downloads include all 20 languages, so switching works offline.
+Use a browser with WebGL 2. For local games, leave the server window open and visit the address it shows. Press **Ctrl+C** to stop the server. Restarting clears the rooms.
 
-English · Русский · 简体中文 · हिन्दी · Español · العربية · Français · বাংলা · Português · Bahasa Indonesia · اردو · Deutsch · 日本語 · Naijá · مصري · मराठी · Tiếng Việt · తెలుగు · Kiswahili · Hausa
+**Playing on the same Wi-Fi or LAN?** Only the host needs the download. Start **Play-LAN.cmd** on Windows or run `sh Play.sh --lan` on macOS or Linux. Friends open the address marked **LAN players** and choose **Join by code**.
+
+<p align="center">
+  <img src="dist/client/tracks/0.webp" width="32%" alt="Neon Metropolis at night">
+  <img src="dist/client/tracks/5.webp" width="32%" alt="The loop over Pirate Bay">
+  <img src="dist/client/tracks/2.webp" width="32%" alt="Volcanic Canyon">
+</p>
+
+## Driving tips
+
+Use **WASD** or the **arrow keys** to drive. Hold **Space** as you turn, then release it when sparks appear for a boost. Jump with **X**, press **Shift** in the air for a trick and use **Q** or **E** to activate a power-up. Open **Controls** to change the keys.
+
+## Choose a language
+
+The game starts in English. Select the globe on the home screen or open **Settings → Language**. You can switch during a race, and your browser remembers your choice. All 20 languages work offline.
 
 Для русского интерфейса нажмите **English** рядом с глобусом и выберите **Русский**.
 
-## Play with friends
+<details>
+<summary>All 20 languages</summary>
 
-- **On the same Wi-Fi or LAN**, the host runs **Play-LAN.cmd** and creates a room. Friends open the address marked **LAN players** in the host’s server window and choose **Join by code**.
-- **Over the internet**, everyone opens [the online game](https://virage-kart.onrender.com/). The host shares the room code or invite link. Online and local rooms are separate.
+English · Русский · 简体中文 · हिन्दी · Español · العربية · Français · বাংলা · Português · Bahasa Indonesia · اردو · Deutsch · 日本語 · Naijá · مصري · मराठी · Tiếng Việt · తెలుగు · Kiswahili · Hausa
 
-Use **WASD** or the arrow keys to drive, **Space** to drift, **X** to jump and **Q** or **E** to use an item. Check **Controls** for shortcuts and key bindings.
+</details>
 
-## macOS, Linux or Windows with Node.js
+---
 
-[Download the smaller ZIP · 2.7 MB](https://github.com/m4r1ng/virage-kart-play/raw/refs/heads/downloads-2.0.6/Virage-2.0.6-Node.zip) or choose **Code → Download ZIP**. Both require [Node.js 24](https://nodejs.org/). No npm install is needed.
-
-In a terminal inside the extracted folder, run `sh Play.sh` for solo play or `sh Play.sh --lan` to host a LAN room. On Windows run the matching .cmd file. Open the address shown in the server window. Press **Ctrl+C** to stop the server. Restarting clears the rooms.
-
-[Earlier releases](https://github.com/m4r1ng/virage-kart-play/releases) · [SHA-256 checksums](SHA256SUMS.txt) · [Library licenses](dist/legal)
+[Version history](https://github.com/m4r1ng/virage-kart-play/releases) · [SHA-256 checksums](SHA256SUMS.txt) · [Library licenses](dist/legal)
