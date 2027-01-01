@@ -3,14 +3,11 @@ VIRAGE  /  KART CLUB  2.0.6
 Extract the entire ZIP. You need a browser with WebGL 2.
 
 Windows x64
-  Double-click Play.cmd. If the game doesn't open, visit http://127.0.0.1:8087/
+  Double-click Play.cmd. The first launch verifies and unpacks the included
+  Node.js 26.15.0 runtime in this folder. This works offline.
+  If the game doesn't open, visit http://127.0.0.1:8087/
   For friends on your network, run Play-LAN.cmd instead.
   Share the address marked "LAN players" in the server window.
-
-macOS, Linux or the smaller Node download
-  Install Node.js 24. Open a terminal in the extracted folder.
-  Run sh Play.sh or sh Play.sh --lan and open the address shown.
-  On Windows, use Play.cmd or Play-LAN.cmd with Node.js installed.
 
 Choose your language
   Start in English. Use the globe on the home screen or Settings > Language.
@@ -31,4 +28,4 @@ Keep the local server window open. Press Ctrl+C to stop the server.
 Restarting the server clears rooms and results.
 
 Downloads and updates
-  https://github.com/m4r1ng/virage-kart-play/releases/latest
+  https://github.com/m4r1ng/virage-kart-play
