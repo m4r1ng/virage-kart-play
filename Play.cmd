@@ -8,7 +8,7 @@ set "PORT=8087"
 if /i "%~1"=="--lan" (
   set "HOST=0.0.0.0"
   set "PORT=8080"
-  echo Игра по локальной сети. Друзьям нужен адрес из строки «Для участников».
+  echo Share the address marked "LAN players" with friends on your network.
 )
 if /i "%~1"=="--check" set "VIRAGE_CHECK=1"
 if /i "%~2"=="--check" set "VIRAGE_CHECK=1"
@@ -30,11 +30,11 @@ if not "%rc%"=="0" if not defined VIRAGE_CHECK pause
 popd
 exit /b %rc%
 :NoNode
-echo Скачайте полный архив для Windows или установите Node.js 24.
+echo Download the Windows x64 package or install Node.js 24.
 echo https://github.com/m4r1ng/virage-kart-play/releases/latest
 goto Failed
 :Missing
-echo Распакуйте весь архив, затем запустите Play.cmd из папки Virage.
+echo Extract the entire ZIP and run Play.cmd from the Virage folder.
 :Failed
 if not defined VIRAGE_CHECK pause
 popd

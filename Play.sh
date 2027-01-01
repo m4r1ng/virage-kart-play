@@ -2,7 +2,7 @@
 set -eu
 cd "$(dirname "$0")"
 if ! command -v node >/dev/null 2>&1; then
-  echo 'Для запуска установите Node.js 24.'
+  echo 'Install Node.js 24 before running the game.'
   exit 1
 fi
 export HOST=127.0.0.1 PORT=8087

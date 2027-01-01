@@ -3868,6 +3868,35 @@ var import_subprotocol = __toESM(require_subprotocol(), 1);
 var import_websocket = __toESM(require_websocket(), 1);
 var import_websocket_server = __toESM(require_websocket_server(), 1);
 
+// src/locale.ts
+var messages = /* @__PURE__ */ new Map();
+var refresh = /* @__PURE__ */ new Set();
+function onLanguageChange(update) {
+  refresh.add(update);
+  return () => {
+    refresh.delete(update);
+  };
+}
+var trText = (english) => messages.get(english) ?? english;
+function translateTables(...tables) {
+  if (typeof document === "undefined") return;
+  const cells = [];
+  function visit(row) {
+    row.forEach((value, index) => {
+      if (Array.isArray(value)) visit(value);
+      else if (typeof value === "string" && value && !value.startsWith("#") && !/^M\d/.test(value)) {
+        cells.push({ row, index, labels: value.split(" \u2022 ") });
+      }
+    });
+  }
+  for (const table of tables) visit(table);
+  const update = () => {
+    for (const { row, index, labels } of cells) row[index] = labels.map(trText).join(" \u2022 ");
+  };
+  onLanguageChange(update);
+  update();
+}
+
 // src/data.ts
 var clamp = (n, a, b) => Math.max(a, Math.min(b, n));
 var mod = (a, b) => (a % b + b) % b;
@@ -3876,73 +3905,134 @@ var TAU = Math.PI * 2;
 function random(seed) {
   return () => (seed = Math.imul(seed, 1664525) + 1013904223 >>> 0) / 4294967296;
 }
+var names = [
+  "Neon Metropolis",
+  "Sky Islands",
+  "Volcanic Canyon",
+  "Mountain Pass, Japan",
+  "Space Station",
+  "Pirate Bay",
+  "Frozen Resort",
+  "Toy Factory",
+  "Lost Temple",
+  "Digital Dimension",
+  "Orbit Arena",
+  "Practice Track"
+];
+var features = [
+  "Loop \u2022 taxi traffic \u2022 flight between towers",
+  "Loop \u2022 inversion \u2022 long glide",
+  "Rockfalls \u2022 crumbling basalt",
+  "Hairpin bends \u2022 mountain tunnel",
+  "Double loop \u2022 corkscrew \u2022 vertical drop",
+  "Loop \u2022 corkscrew \u2022 cannon fire",
+  "Avalanche \u2022 slippery ice",
+  "Conveyor belts \u2022 presses",
+  "Stone traps \u2022 waterfalls",
+  "Corkscrew \u2022 portals \u2022 magnetic walls",
+  "Free driving \u2022 hits",
+  "Slalom \u2022 hairpin turn \u2022 S-bend \u2022 loop"
+];
+var modes = [
+  "Classic",
+  "Clean Race",
+  "Grand Prix",
+  "Arena Battle",
+  "Elimination",
+  "Teams",
+  "Mayhem"
+];
+var details = [
+  "Race laps, collect capsules and use power-ups.",
+  "Race without weapons or capsules. Use drifts and boost pads.",
+  "Score points across a series of races. The same drivers compete in every round.",
+  "Land the most hits in 90 seconds. Steer to aim.",
+  "The last driver is eliminated after 30 seconds, then every 15 seconds.",
+  "Blue versus red. The team with the most points wins.",
+  "More capsules and a new racing condition every nine seconds."
+];
 var pilots = [
-  ["\u0424\u043E\u043A\u0441", "#ff752b", "fox", "#066ed4"],
-  ["\u041B\u0443\u043D\u0430", "#f9f2ee", "rabbit", "#fd5096"],
-  ["\u0411\u0440\u0443\u043D\u043E", "#be7041", "bear", "#f5b62a"],
-  ["\u041C\u044F\u0442\u0430", "#6ae7b2", "cat", "#375be9"],
-  ["\u0411\u0430\u0439\u0442", "#9ecdea", "bot", "#ed5066"],
-  ["\u0420\u0438\u0444", "#5ccaff", "shark", "#ff9632"],
-  ["\u0422\u0430\u0439\u0433\u0430", "#ffb538", "tiger", "#313e61"],
-  ["\u0427\u0438\u043B\u0438", "#ef464c", "devil", "#6d38be"],
-  ["\u042E\u043A\u0438", "#f7f5e8", "panda", "#10bcab"],
-  ["\u0414\u0436\u0435\u043C", "#ad76e8", "mouse", "#eebe42"],
-  ["\u041D\u043E\u043A\u0441", "#4e5878", "wolf", "#1fceb1"],
-  ["\u041A\u0438\u0432\u0438", "#adf649", "frog", "#fb5846"],
-  ["\u0411\u043B\u0438\u043D\u043A", "#ffadca", "pig", "#535df9"],
-  ["\u0422\u0438\u043A\u043E", "#f1dbad", "dog", "#eb4d33"],
-  ["\u041E\u043D\u0438\u043A\u0441", "#384562", "owl", "#fee158"],
-  ["\u041F\u0438\u043A\u0441\u0435\u043B\u044C", "#29d2df", "alien", "#8459fa"]
+  ["Fox", "#ff752b", "fox", "#066ed4"],
+  ["Luna", "#f9f2ee", "rabbit", "#fd5096"],
+  ["Bruno", "#be7041", "bear", "#f5b62a"],
+  ["Mint", "#6ae7b2", "cat", "#375be9"],
+  ["Byte", "#9ecdea", "bot", "#ed5066"],
+  ["Reef", "#5ccaff", "shark", "#ff9632"],
+  ["Taiga", "#ffb538", "tiger", "#313e61"],
+  ["Chili", "#ef464c", "devil", "#6d38be"],
+  ["Yuki", "#f7f5e8", "panda", "#10bcab"],
+  ["Jam", "#ad76e8", "mouse", "#eebe42"],
+  ["Knox", "#4e5878", "wolf", "#1fceb1"],
+  ["Kiwi", "#adf649", "frog", "#fb5846"],
+  ["Blink", "#ffadca", "pig", "#535df9"],
+  ["Tiko", "#f1dbad", "dog", "#eb4d33"],
+  ["Onyx", "#384562", "owl", "#fee158"],
+  ["Pixel", "#29d2df", "alien", "#8459fa"]
 ];
 var vehicles = [
-  ["\u0421\u043F\u0430\u0440\u043A", 1, [7, 7, 8, 7, 6, 8]],
-  ["\u0420\u0430\u043A\u0435\u0442\u0430", 0, [6, 10, 9, 6, 4, 8]],
-  ["\u0413\u0440\u043E\u043C", 2, [10, 5, 5, 8, 10, 5]],
-  ["\u0412\u0435\u043A\u0442\u043E\u0440", 1, [8, 7, 7, 6, 7, 7]],
-  ["\u041C\u043E\u0442\u0438", 0, [6, 9, 10, 8, 3, 7]],
-  ["\u0411\u0443\u0440\u044F", 2, [9, 6, 6, 7, 9, 6]],
-  ["\u0421\u043F\u0435\u043A\u0442\u0440", 1, [8, 6, 7, 7, 6, 9]],
-  ["\u041F\u0447\u0435\u043B\u0430", 0, [7, 8, 9, 6, 4, 10]],
-  ["\u0422\u0438\u0442\u0430\u043D", 2, [10, 4, 5, 10, 10, 6]],
-  ["\u0421\u0451\u0440\u0444", 1, [7, 8, 7, 8, 6, 6]],
-  ["\u041A\u043E\u043C\u0435\u0442\u0430", 0, [7, 9, 8, 7, 4, 8]],
-  ["\u0412\u0435\u0437\u0434\u0435\u0445\u043E\u0434", 2, [9, 5, 6, 9, 9, 7]],
-  ["\u041C\u0438\u0440\u0430\u0436", 1, [8, 7, 8, 7, 5, 7]],
-  ["\u0421\u0442\u0440\u0435\u043B\u0430", 0, [6, 10, 9, 7, 3, 9]]
+  ["Spark", 1, [7, 7, 8, 7, 6, 8]],
+  ["Rocket", 0, [6, 10, 9, 6, 4, 8]],
+  ["Thunder", 2, [10, 5, 5, 8, 10, 5]],
+  ["Vector", 1, [8, 7, 7, 6, 7, 7]],
+  ["Mochi", 0, [6, 9, 10, 8, 3, 7]],
+  ["Storm", 2, [9, 6, 6, 7, 9, 6]],
+  ["Spectrum", 1, [8, 6, 7, 7, 6, 9]],
+  ["Bee", 0, [7, 8, 9, 6, 4, 10]],
+  ["Titan", 2, [10, 4, 5, 10, 10, 6]],
+  ["Surf", 1, [7, 8, 7, 8, 6, 6]],
+  ["Comet", 0, [7, 9, 8, 7, 4, 8]],
+  ["Rover", 2, [9, 5, 6, 9, 9, 7]],
+  ["Mirage", 1, [8, 7, 8, 7, 5, 7]],
+  ["Arrow", 0, [6, 10, 9, 7, 3, 9]]
 ];
 var arsenal = [
   ["", "", "", 0, ""],
-  ["\u041F\u043B\u0430\u0437\u043C\u0430", "\u0420\u0430\u043A\u0435\u0442\u0430 \u0441\u043B\u0435\u0434\u0443\u0435\u0442 \u0437\u0430 \u0446\u0435\u043B\u044C\u044E. \u0423\u043A\u043B\u043E\u043D\u044F\u0439\u0442\u0435\u0441\u044C \u0432 \u043F\u043E\u0441\u043B\u0435\u0434\u043D\u0438\u0439 \u043C\u043E\u043C\u0435\u043D\u0442.", "#60faff", 1, "M6 17l-3 4 5-2M7 14L5 9l5-1Q15 2 22 2Q21 9 16 14l-1 5-5-2zM14 9l1 1"],
-  ["\u0420\u0430\u043A\u0435\u0442\u0430", "\u041C\u043E\u0449\u043D\u0430\u044F \u0442\u044F\u0433\u0430 \u043D\u0430 2,9 \u0441. \u041B\u0443\u0447\u0448\u0435 \u0432\u043A\u043B\u044E\u0447\u0430\u0442\u044C \u043D\u0430 \u0432\u044B\u0445\u043E\u0434\u0435 \u0438\u0437 \u0432\u0438\u0440\u0430\u0436\u0430.", "#ff8730", 3, "M4 5l7 7-7 7M12 5l7 7-7 7"],
-  ["\u0429\u0438\u0442", "\u041F\u043E\u0433\u043B\u043E\u0449\u0430\u0435\u0442 \u043E\u0434\u0438\u043D \u0443\u0434\u0430\u0440 \u0437\u0430 12 \u0441. \u0421\u043D\u0430\u0447\u0430\u043B\u0430 \u0441\u0431\u0435\u0439\u0442\u0435 \u0437\u0430\u0449\u0438\u0442\u0443.", "#3d9bff", 2, "M12 2l9 4v5q0 7-9 11Q3 18 3 11V6zM8 11l3 3 5-5"],
-  ["\u041C\u0430\u0441\u043B\u043E", "\u041E\u0441\u0442\u0430\u0432\u043B\u044F\u0435\u0442 \u0441\u043A\u043E\u043B\u044C\u0437\u043A\u0443\u044E \u043B\u0443\u0436\u0443. \u041F\u0435\u0440\u0435\u043F\u0440\u044B\u0433\u043D\u0438\u0442\u0435 \u0435\u0451 \u0438\u043B\u0438 \u0432\u043A\u043B\u044E\u0447\u0438\u0442\u0435 \u0441\u0446\u0435\u043F\u043B\u0435\u043D\u0438\u0435.", "#bb95ff", 4, "M12 2Q5 11 5 15a7 7 0 0 0 14 0Q19 11 12 2zM9 15l2 2"],
-  ["\u041A\u0440\u0438\u043E\u0432\u043E\u043B\u043D\u0430", "\u041F\u043E\u0434\u043C\u043E\u0440\u0430\u0436\u0438\u0432\u0430\u0435\u0442 \u0441\u043E\u043F\u0435\u0440\u043D\u0438\u043A\u043E\u0432 \u0432 30 \u043C. \u0423\u0445\u043E\u0434\u0438\u0442\u0435 \u0438\u0437 \u0440\u0430\u0434\u0438\u0443\u0441\u0430.", "#95efff", 1, "M12 2v20M3 7l18 10M3 17L21 7M9 4l3 3 3-3M9 20l3-3 3 3"],
-  ["\u042D\u041C\u0418", "\u0413\u0430\u0441\u0438\u0442 \u0443\u0441\u0438\u043B\u0435\u043D\u0438\u044F \u0438 \u0431\u043B\u043E\u043A\u0438\u0440\u0443\u0435\u0442 \u0430\u043A\u0442\u0438\u0432\u0430\u0446\u0438\u044E \u043D\u0430 3 \u0441 \u0432 \u0440\u0430\u0434\u0438\u0443\u0441\u0435 48 \u043C.", "#ffe545", 4, "M2 12h5l3-9 4 18 3-9h5M3 4l2 2m14 12 2 2"],
-  ["\u0413\u0440\u043E\u043C", "\u0411\u043B\u0438\u0436\u043D\u044F\u044F \u0432\u043E\u043B\u043D\u0430 \u0442\u043E\u043B\u043A\u0430\u0435\u0442 \u0441\u043E\u043F\u0435\u0440\u043D\u0438\u043A\u043E\u0432 \u043D\u0430\u0440\u0443\u0436\u0443. \u0414\u0435\u0440\u0436\u0438\u0442\u0435 \u0434\u0438\u0441\u0442\u0430\u043D\u0446\u0438\u044E 24 \u043C.", "#ff546e", 1, "M4 4q-5 8 0 16M20 4q5 8 0 16M8 7q-4 5 0 10M16 7q4 5 0 10M12 11v2"],
-  ["\u0422\u044F\u0433\u0430\u0447", "\u0420\u0430\u0437\u0433\u043E\u043D \u0432 \u0441\u043B\u0435\u0434\u0435 \u0441\u043E\u043F\u0435\u0440\u043D\u0438\u043A\u0430 \u0434\u043E 4,5 \u0441. \u0421\u043C\u0435\u043D\u0438\u0442\u0435 \u043F\u043E\u043B\u043E\u0441\u0443 \u0434\u043B\u044F \u043E\u0442\u0440\u044B\u0432\u0430.", "#fa63ed", 3, "M4 3v10a8 8 0 1 0 16 0V3h-5v10a3 3 0 1 1-6 0V3zM4 8h5m6 0h5"],
-  ["\u0414\u044B\u043C", "\u0414\u044B\u043C\u043E\u0432\u0430\u044F \u0437\u0430\u0432\u0435\u0441\u0430 \u043E\u0441\u0442\u0430\u0451\u0442\u0441\u044F \u043D\u0430 6 \u0441. \u041E\u0431\u0445\u043E\u0434\u0438\u0442\u0435 \u043F\u043E \u0434\u0440\u0443\u0433\u043E\u0439 \u043F\u043E\u043B\u043E\u0441\u0435.", "#e3dee1", 4, "M6 18a4 4 0 1 1 0-8a6 6 0 0 1 12 0a4 4 0 1 1 0 8zM9 21h6"],
-  ["\u042F\u043D\u0442\u0430\u0440\u044C", "\u0417\u0430\u0449\u0438\u0442\u0430 \u043E\u0442 \u0430\u0442\u0430\u043A \u043D\u0430 5 \u0441. \u0414\u043E\u0436\u0434\u0438\u0442\u0435\u0441\u044C \u043E\u043A\u043E\u043D\u0447\u0430\u043D\u0438\u044F \u0437\u043E\u043B\u043E\u0442\u043E\u0433\u043E \u0441\u0432\u0435\u0447\u0435\u043D\u0438\u044F.", "#fff285", 2, "M12 2l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z"],
-  ["\u041C\u0438\u043D\u0430", "\u0417\u0430\u0440\u044F\u0434 \u0441\u0437\u0430\u0434\u0438 \u043D\u0430 14 \u0441. \u041E\u0431\u044A\u0435\u0437\u0436\u0430\u0439\u0442\u0435 \u043A\u0440\u0430\u0441\u043D\u044B\u0439 \u043C\u0430\u044F\u043A.", "#ff3f58", 4, "M12 2v4m0 12v4M2 12h4m12 0h4M5 5l3 3m8 8 3 3M5 19l3-3m8-8 3-3M12 6a6 6 0 1 0 .1 0z"],
-  ["\u0424\u043E\u0440\u0441\u0430\u0436", "\u041F\u043E\u0432\u044B\u0448\u0430\u0435\u0442 \u043C\u043E\u0449\u043D\u043E\u0441\u0442\u044C \u043D\u0430 7 \u0441. \u0414\u043B\u044F \u0440\u0430\u0437\u0433\u043E\u043D\u0430 \u043D\u0443\u0436\u0435\u043D \u0433\u0430\u0437.", "#8efa76", 3, "M5 20C0 13 9 11 8 6l3 3 3-7Q25 16 17 20l-5-6-3 6z"],
-  ["\u041F\u0443\u043B\u044C\u0441\u0430\u0440", "\u0421\u043A\u0432\u043E\u0437\u043D\u043E\u0439 \u0434\u0438\u0441\u043A \u043B\u0435\u0442\u0438\u0442 \u043F\u0440\u044F\u043C\u043E \u0438 \u043F\u0440\u043E\u0431\u0438\u0432\u0430\u0435\u0442 \u0441\u0442\u0440\u043E\u0439. \u0423\u0445\u043E\u0434\u0438\u0442\u0435 \u0432\u0431\u043E\u043A.", "#70f7ff", 1, "M2 14a10 5 0 1 0 20 0a10 5 0 1 0-20 0M6 13l6-8 6 8z"],
-  ["\u0420\u0430\u0437\u0440\u044F\u0434", "\u0414\u0443\u0433\u0430 \u043F\u0435\u0440\u0435\u043F\u0440\u044B\u0433\u0438\u0432\u0430\u0435\u0442 \u043D\u0430 \u0442\u0440\u0438 \u0446\u0435\u043B\u0438. \u0420\u0430\u0437\u043E\u0440\u0432\u0438\u0442\u0435 \u0441\u0442\u0440\u043E\u0439 \u0441 \u0438\u043D\u0442\u0435\u0440\u0432\u0430\u043B\u043E\u043C 18 \u043C.", "#fbe461", 1, "M14 2L4 14h7l-1 8 10-13h-7z"],
-  ["\u041F\u043E\u043B\u044E\u0441", "\u0421\u0442\u044F\u0433\u0438\u0432\u0430\u0435\u0442 \u0431\u043B\u0438\u0436\u0430\u0439\u0448\u0438\u0445 \u0441\u043E\u043F\u0435\u0440\u043D\u0438\u043A\u043E\u0432 \u043A \u0442\u043E\u0447\u043A\u0435 \u0437\u0430\u0440\u044F\u0434\u0430. \u0423\u0439\u0434\u0438\u0442\u0435 \u0434\u0430\u043B\u044C\u0448\u0435 32 \u043C.", "#ff69cf", 1, "M2 7l5 5-5 5m20-10-5 5 5 5M12 3v5m0 8v5M10 12h4"],
-  ["\u0422\u0440\u0435\u0437\u0443\u0431\u0435\u0446", "\u0422\u0440\u0438 \u0431\u044B\u0441\u0442\u0440\u044B\u0445 \u0438\u043C\u043F\u0443\u043B\u044C\u0441\u0430 \u0440\u0430\u0441\u0445\u043E\u0434\u044F\u0442\u0441\u044F \u0432\u0435\u0435\u0440\u043E\u043C. \u0414\u0435\u0440\u0436\u0438\u0442\u0435\u0441\u044C \u043C\u0435\u0436\u0434\u0443 \u043B\u0443\u0447\u0430\u043C\u0438.", "#ff9466", 1, "M12 21V3m-3 3 3-3 3 3M12 18l-9-9m0 4V9h4m5 9 9-9m-4 0h4v4"],
-  ["\u0420\u0438\u043A\u043E\u0448\u0435\u0442", "\u0411\u044C\u044E\u0449\u0438\u0439\u0441\u044F \u043E \u0431\u043E\u0440\u0442\u0430 \u0441\u043D\u0430\u0440\u044F\u0434. \u041F\u0435\u0440\u0435\u043F\u0440\u044B\u0433\u043D\u0438\u0442\u0435 \u0438\u043B\u0438 \u0432\u043A\u043B\u044E\u0447\u0438\u0442\u0435 \u043E\u0442\u0440\u0430\u0436\u0435\u043D\u0438\u0435.", "#b4fa54", 1, "M3 19L10 4l5 14 6-12m-5 1 5-1 1 5M4 3h10"],
-  ["\u041A\u043E\u043F\u044C\u0451", "\u0423\u0437\u043A\u0438\u0439 \u043B\u0443\u0447 \u043F\u043E\u0441\u043B\u0435 \u043A\u043E\u0440\u043E\u0442\u043A\u043E\u0439 \u043D\u0430\u0432\u043E\u0434\u043A\u0438. \u0421\u043C\u0435\u0441\u0442\u0438\u0442\u0435\u0441\u044C \u0441 \u043B\u0438\u043D\u0438\u0438 \u043E\u0433\u043D\u044F.", "#ff5fa5", 1, "M3 18L18 3m-2 0h5v5M6 21L21 6M2 9l4 4m5 5 4 4"],
-  ["\u0417\u0435\u0440\u043A\u0430\u043B\u043E", "\u041D\u0430 4 \u0441 \u0432\u043E\u0437\u0432\u0440\u0430\u0449\u0430\u0435\u0442 \u0441\u043D\u0430\u0440\u044F\u0434\u044B \u043E\u0442\u043F\u0440\u0430\u0432\u0438\u0442\u0435\u043B\u044E. \u0423\u044F\u0437\u0432\u0438\u043C\u043E \u0434\u043B\u044F \u0432\u043E\u043B\u043D.", "#69e7ff", 2, "M3 5l8 7-8 7M21 5l-8 7 8 7M12 2v20"],
-  ["\u041F\u0435\u0440\u0435\u0445\u0432\u0430\u0442", "\u0417\u0430 6 \u0441 \u0441\u0431\u0438\u0432\u0430\u0435\u0442 \u043E\u0434\u0438\u043D \u043B\u0435\u0442\u044F\u0449\u0438\u0439 \u0441\u043D\u0430\u0440\u044F\u0434 \u0432 24 \u043C. \u041F\u0440\u043E\u0442\u0438\u0432 \u043F\u043E\u043B\u044F \u043D\u0435 \u0440\u0430\u0431\u043E\u0442\u0430\u0435\u0442.", "#a8f4cd", 2, "M12 5a7 7 0 1 0 .1 0M12 2v6m0 8v6M2 12h6m8 0h6M10 12h4"],
-  ["\u0424\u0430\u0437\u0430", "\u041D\u0430 4 \u0441 \u043F\u0440\u043E\u0445\u043E\u0434\u0438\u0442\u0435 \u0447\u0435\u0440\u0435\u0437 \u043B\u043E\u0432\u0443\u0448\u043A\u0438, \u044F\u0449\u0438\u043A\u0438 \u0438 \u043C\u0435\u0445\u0430\u043D\u0438\u0437\u043C\u044B. \u0420\u0430\u043A\u0435\u0442\u044B \u0432\u0441\u0451 \u0435\u0449\u0451 \u043E\u043F\u0430\u0441\u043D\u044B.", "#d7afff", 2, "M6 3L2 12l4 9m12-18 4 9-4 9M12 3l-4 9 4 9 4-9z"],
-  ["\u041A\u0430\u0441\u043A\u0430\u0434", "\u0422\u0440\u0438 \u0438\u043C\u043F\u0443\u043B\u044C\u0441\u0430 \u0441 \u043F\u0430\u0443\u0437\u043E\u0439 \u0432 \u0441\u0435\u043A\u0443\u043D\u0434\u0443. \u042D\u041C\u0418 \u043F\u0440\u0435\u0440\u044B\u0432\u0430\u0435\u0442 \u0441\u0435\u0440\u0438\u044E.", "#ffcf42", 3, "M3 7l9-5 9 5M3 14l9-5 9 5M3 21l9-5 9 5"],
-  ["\u0412\u0437\u043B\u0451\u0442", "\u041F\u0440\u044B\u0436\u043E\u043A \u0441 \u0442\u044F\u0433\u043E\u0439 \u0438\u043B\u0438 \u0432\u043E\u0437\u0434\u0443\u0448\u043D\u044B\u0439 \u0440\u044B\u0432\u043E\u043A. \u041D\u0430 \u0440\u0430\u043C\u043F\u0435 \u0441\u043E\u0445\u0440\u0430\u043D\u0438\u0442\u0441\u044F \u0442\u0440\u0430\u0435\u043A\u0442\u043E\u0440\u0438\u044F \u0432\u044B\u043B\u0435\u0442\u0430.", "#87eaff", 3, "M3 16l9-13 9 13-9-5zM8 17l4-2 4 2m-6 4 2-1 2 1"],
-  ["\u0410\u043F\u0435\u043A\u0441", "\u0414\u0432\u043E\u0439\u043D\u043E\u0439 \u0442\u0435\u043C\u043F \u0437\u0430\u0440\u044F\u0434\u0430 \u0434\u0440\u0438\u0444\u0442\u0430 \u043D\u0430 7 \u0441. \u0412\u0430\u0436\u0435\u043D \u0443\u0433\u043E\u043B \u0441\u043A\u043E\u043B\u044C\u0436\u0435\u043D\u0438\u044F.", "#ff8bef", 3, "M4 20Q1 13 10 11T17 3M10 21Q7 17 15 15T22 4M13 5l4-2 3 3"],
-  ["\u0417\u0430\u0446\u0435\u043F", "\u041D\u0430 6 \u0441 \u043D\u0435\u0439\u0442\u0440\u0430\u043B\u0438\u0437\u0443\u0435\u0442 \u043B\u0451\u0434 \u0438 \u043C\u0430\u0441\u043B\u043E, \u0443\u0441\u0438\u043B\u0438\u0432\u0430\u0435\u0442 \u0441\u0446\u0435\u043F\u043B\u0435\u043D\u0438\u0435 \u0448\u0438\u043D.", "#a2ff6c", 3, "M5 3v18m14-18v18M6 4l6 4 6-4M6 10l6 4 6-4M6 16l6 4 6-4"],
-  ["\u041F\u0430\u0442\u043E\u043A\u0430", "\u041F\u043E\u043B\u0435 \u0442\u043E\u0440\u043C\u043E\u0436\u0435\u043D\u0438\u044F \u0440\u0430\u0434\u0438\u0443\u0441\u043E\u043C 6 \u043C. \u041E\u0431\u0445\u043E\u0434\u0438\u0442\u0435 \u043F\u043E \u043A\u0440\u0430\u044E.", "#ffad3a", 4, "M5 3h14M5 21h14M7 3q0 7 5 9-5 2-5 9m10 0q0-7-5-9 5-2 5-9M9 6h6"],
-  ["\u041E\u0440\u0431\u0438\u0442\u0430", "\u041F\u043E\u043B\u0435 \u043F\u043E\u0434\u0431\u0440\u0430\u0441\u044B\u0432\u0430\u0435\u0442 \u0431\u043B\u0438\u0436\u0430\u0439\u0448\u0438\u0445 \u043F\u0440\u0435\u0441\u043B\u0435\u0434\u043E\u0432\u0430\u0442\u0435\u043B\u0435\u0439. \u041F\u0440\u043E\u0439\u0434\u0438\u0442\u0435 \u0432 \u0432\u043E\u0437\u0434\u0443\u0445\u0435 \u0438\u043B\u0438 \u0432 \u0444\u0430\u0437\u0435.", "#aa95ff", 4, "M12 8a4 4 0 1 0 .1 0M3 19Q-1 14 10 7T21 5Q24 10 14 17T3 19"]
+  ["Plasma", "A missile tracks its target. Dodge at the last second.", "#60faff", 1, "M6 17l-3 4 5-2M7 14L5 9l5-1Q15 2 22 2Q21 9 16 14l-1 5-5-2zM14 9l1 1"],
+  ["Rocket", "Boost for 2.9 seconds. Use it as you exit a turn.", "#ff8730", 3, "M4 5l7 7-7 7M12 5l7 7-7 7"],
+  ["Shield", "Blocks one hit within 12 seconds. Break the shield before attacking.", "#3d9bff", 2, "M12 2l9 4v5q0 7-9 11Q3 18 3 11V6zM8 11l3 3 5-5"],
+  ["Oil", "Leaves an oil slick. Jump over it or activate traction.", "#bb95ff", 4, "M12 2Q5 11 5 15a7 7 0 0 0 14 0Q19 11 12 2zM9 15l2 2"],
+  ["Frost Wave", "Freezes rivals within 30 m. Stay out of range.", "#95efff", 1, "M12 2v20M3 7l18 10M3 17L21 7M9 4l3 3 3-3M9 20l3-3 3 3"],
+  ["EMP", "Cancels boosts and disables power-ups for 3 seconds within 48 m.", "#ffe545", 4, "M2 12h5l3-9 4 18 3-9h5M3 4l2 2m14 12 2 2"],
+  ["Thunder", "A shock wave pushes nearby rivals away. Stay 24 m away.", "#ff546e", 1, "M4 4q-5 8 0 16M20 4q5 8 0 16M8 7q-4 5 0 10M16 7q4 5 0 10M12 11v2"],
+  ["Slipstream", "Accelerate in a rival\u2019s wake for up to 4.5 seconds. Change lanes to shake off a pursuer.", "#fa63ed", 3, "M4 3v10a8 8 0 1 0 16 0V3h-5v10a3 3 0 1 1-6 0V3zM4 8h5m6 0h5"],
+  ["Smoke", "A smoke screen lasts 6 seconds. Switch lanes to avoid it.", "#e3dee1", 4, "M6 18a4 4 0 1 1 0-8a6 6 0 0 1 12 0a4 4 0 1 1 0 8zM9 21h6"],
+  ["Amber", "Blocks attacks for 5 seconds. Wait for the golden glow to fade.", "#fff285", 2, "M12 2l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z"],
+  ["Mine", "Drops a mine behind you for 14 seconds. Avoid the red beacon.", "#ff3f58", 4, "M12 2v4m0 12v4M2 12h4m12 0h4M5 5l3 3m8 8 3 3M5 19l3-3m8-8 3-3M12 6a6 6 0 1 0 .1 0z"],
+  ["Afterburner", "Increases engine power for 7 seconds. Hold the throttle to accelerate.", "#8efa76", 3, "M5 20C0 13 9 11 8 6l3 3 3-7Q25 16 17 20l-5-6-3 6z"],
+  ["Pulsar", "A disc flies straight through the pack. Dodge sideways.", "#70f7ff", 1, "M2 14a10 5 0 1 0 20 0a10 5 0 1 0-20 0M6 13l6-8 6 8z"],
+  ["Chain Lightning", "Lightning jumps to three targets. Keep 18 m apart.", "#fbe461", 1, "M14 2L4 14h7l-1 8 10-13h-7z"],
+  ["Vortex", "Pulls nearby rivals toward the charge. Stay more than 32 m away.", "#ff69cf", 1, "M2 7l5 5-5 5m20-10-5 5 5 5M12 3v5m0 8v5M10 12h4"],
+  ["Trident", "Fires three pulses in a fan. Stay between the beams.", "#ff9466", 1, "M12 21V3m-3 3 3-3 3 3M12 18l-9-9m0 4V9h4m5 9 9-9m-4 0h4v4"],
+  ["Ricochet", "Bounces off barriers. Jump or activate your mirror.", "#b4fa54", 1, "M3 19L10 4l5 14 6-12m-5 1 5-1 1 5M4 3h10"],
+  ["Spear", "A narrow beam fires after a short delay. Move out of its path.", "#ff5fa5", 1, "M3 18L18 3m-2 0h5v5M6 21L21 6M2 9l4 4m5 5 4 4"],
+  ["Mirror", "Reflects projectiles for 4 seconds. Waves can still hit you.", "#69e7ff", 2, "M3 5l8 7-8 7M21 5l-8 7 8 7M12 2v20"],
+  ["Interceptor", "Stops one incoming projectile within 24 m for 6 seconds. Does not block area effects.", "#a8f4cd", 2, "M12 5a7 7 0 1 0 .1 0M12 2v6m0 8v6M2 12h6m8 0h6M10 12h4"],
+  ["Phase", "Pass through traps, crates and machinery for 4 seconds. Missiles can still hit you.", "#d7afff", 2, "M6 3L2 12l4 9m12-18 4 9-4 9M12 3l-4 9 4 9 4-9z"],
+  ["Cascade", "Three pulses one second apart. An EMP interrupts the sequence.", "#ffcf42", 3, "M3 7l9-5 9 5M3 14l9-5 9 5M3 21l9-5 9 5"],
+  ["Lift", "Jump with thrust or dash in the air. On a ramp you keep your launch angle.", "#87eaff", 3, "M3 16l9-13 9 13-9-5zM8 17l4-2 4 2m-6 4 2-1 2 1"],
+  ["Apex", "Charges your drift twice as fast for 7 seconds. The drift angle matters.", "#ff8bef", 3, "M4 20Q1 13 10 11T17 3M10 21Q7 17 15 15T22 4M13 5l4-2 3 3"],
+  ["Traction", "Improves tire grip and neutralizes ice and oil for 6 seconds.", "#a2ff6c", 3, "M5 3v18m14-18v18M6 4l6 4 6-4M6 10l6 4 6-4M6 16l6 4 6-4"],
+  ["Molasses", "Slows karts within 6 m. Drive around the edge.", "#ffad3a", 4, "M5 3h14M5 21h14M7 3q0 7 5 9-5 2-5 9m10 0q0-7-5-9 5-2 5-9M9 6h6"],
+  ["Orbit", "Launches nearby pursuers into the air. Jump over it or use Phase.", "#aa95ff", 4, "M12 8a4 4 0 1 0 .1 0M3 19Q-1 14 10 7T21 5Q24 10 14 17T3 19"]
 ];
 var items = arsenal.map((a) => a[0]);
 var itemHelp = arsenal.map((a) => a[1]);
 var itemColors = arsenal.map((a) => a[2]);
+var classes = ["", "Attack", "Defense", "Acceleration", "Tactics"];
+var obstacles = [
+  ["Taxi", "Watch the tail lights. The next lane is clear."],
+  ["Sky Pendulum", "Approach from the side the pendulum just crossed."],
+  ["Lava Eruption", "Avoid the glowing ring before the rocks fall."],
+  ["Steam Vent", "Watch the grate. Pass between bursts."],
+  ["Laser Gate", "Drive under the beam when it rises."],
+  ["Cannon Barrage", "Shots cross the road from left to right. Look for an opening."],
+  ["Avalanche", "Brake before turning on ice. Watch for falling snowballs."],
+  ["Hydraulic Press", "Pass under the raised press. The belt on the right speeds you up."],
+  ["Stone Hammer", "Slip under the pendulum or follow the outside edge."],
+  ["Magnetic Rift", "Avoid the moving coil. Hold your course after the pulse."],
+  ["Arena Ring", "Change direction after firing. Defense also blocks attacks from behind."],
+  ["Slalom", "Start on the right and alternate sides. Hitting a cone reduces grip."]
+];
 var defaults = {
   track: 5,
   mode: 0,
@@ -3955,7 +4045,9 @@ var defaults = {
 };
 var points = [25, 20, 16, 13, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2];
 var lane = (i) => [-7.6, -2.5, 2.5, 7.6][i % 4];
+var difficulty = ["Rookies", "Racers", "Experts"];
 var practice = (mode, count) => mode === 1 && count === 1;
+translateTables(names, features, modes, details, pilots, vehicles, arsenal, items, itemHelp, classes, obstacles, difficulty);
 
 // node_modules/three/build/three.core.js
 var REVISION = "180";
@@ -15498,6 +15590,7 @@ var types = {
   ".mp3": "audio/mpeg",
   ".webp": "image/webp",
   ".svg": "image/svg+xml",
+  ".json": "application/json; charset=utf-8",
   ".woff2": "font/woff2"
 };
 var http = (0, import_node_http.createServer)(async (req, res) => {
@@ -15516,7 +15609,7 @@ var http = (0, import_node_http.createServer)(async (req, res) => {
       "Content-Type": types[(0, import_node_path.extname)(path)],
       "Cache-Control": url.startsWith("/assets/") ? "public,max-age=31536000,immutable" : "no-cache",
       "X-Content-Type-Options": "nosniff",
-      "X-Virage-Build": "2.0.5-" + host,
+      "X-Virage-Build": "2.0.6-" + host,
       "Content-Security-Policy": "default-src 'self'; connect-src 'self' ws: wss:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob:; frame-ancestors 'none'"
     });
     res.end(buf);
@@ -15548,7 +15641,7 @@ var send = (ws, o) => {
 };
 function profile(m) {
   return {
-    name: String(m?.name || "").trim().replace(/[\x00-\x1f<>\u202a-\u202e\u2066-\u2069]/g, "").slice(0, 18) || "\u041F\u0438\u043B\u043E\u0442",
+    name: String(m?.name || "").trim().replace(/[\x00-\x1f<>\u202a-\u202e\u2066-\u2069]/g, "").slice(0, 18) || "Driver",
     pilot: int(m?.pilot, 0, 15),
     car: int(m?.car, 0, 13),
     color: int(m?.color, 0, 9)
@@ -15599,7 +15692,7 @@ var Session = class {
     const before = p.ws;
     p.ws = ws;
     if (before && before !== ws) {
-      send(before, { type: "bye", reason: "\u042D\u0442\u043E\u0442 \u043F\u0438\u043B\u043E\u0442 \u043F\u043E\u0434\u043A\u043B\u044E\u0447\u0438\u043B\u0441\u044F \u0432 \u0434\u0440\u0443\u0433\u043E\u0439 \u0432\u043A\u043B\u0430\u0434\u043A\u0435" });
+      send(before, { type: "bye", reason: "This driver connected in another tab" });
       before.close();
     }
     p.left = 0;
@@ -15613,9 +15706,9 @@ var Session = class {
   }
   join(ws, m) {
     const r = this.data;
-    if (r.phase !== "lobby" || r.round > 0) throw Error("\u0417\u0430\u0435\u0437\u0434 \u0443\u0436\u0435 \u043D\u0430\u0447\u0430\u043B\u0441\u044F. \u0414\u043E\u0436\u0434\u0438\u0442\u0435\u0441\u044C \u043E\u043A\u043E\u043D\u0447\u0430\u043D\u0438\u044F \u0441\u0435\u0440\u0438\u0438.");
-    if (this.pass !== String(m.pass || "").slice(0, 48)) throw Error("\u041D\u0435\u0432\u0435\u0440\u043D\u044B\u0439 \u043F\u0430\u0440\u043E\u043B\u044C \u043A\u043E\u043C\u043D\u0430\u0442\u044B");
-    if (this.peers.length >= r.cfg.limit) throw Error("\u0412\u0441\u0435 \u043C\u0435\u0441\u0442\u0430 \u0437\u0430\u043D\u044F\u0442\u044B");
+    if (r.phase !== "lobby" || r.round > 0) throw Error("The race has started. Wait for the series to end.");
+    if (this.pass !== String(m.pass || "").slice(0, 48)) throw Error("Incorrect room password");
+    if (this.peers.length >= r.cfg.limit) throw Error("Room is full");
     const p = {
       id: id(),
       token: (0, import_node_crypto.randomBytes)(24).toString("hex"),
@@ -15680,7 +15773,7 @@ var Session = class {
       r.rounds = c.mode === 2 ? c.cup.length : 1;
       r.people = r.people.filter((p) => !p.bot && !p.withdrawn);
       if (r.people.length < 2 && !c.bots && c.mode !== 1)
-        throw Error("\u041D\u0443\u0436\u043D\u044B \u0434\u0432\u0430 \u0443\u0447\u0430\u0441\u0442\u043D\u0438\u043A\u0430 \u0438\u043B\u0438 \u0432\u043A\u043B\u044E\u0447\u0451\u043D\u043D\u044B\u0435 \u0431\u043E\u0442\u044B");
+        throw Error("At least two players or bots are required");
       const used = new Set(r.people.map((p) => p.pilot));
       while (c.bots && r.people.length < c.limit) {
         const i = r.people.length, pi = pilots.findIndex((_, j) => !used.has(j));
@@ -15787,7 +15880,7 @@ var Session = class {
     if (p.id !== r.host) return;
     if (m.type === "kick" && m.id !== p.id) {
       const other = this.peers.find((q) => q.id === m.id);
-      if (other) this.remove(other, "\u041E\u0440\u0433\u0430\u043D\u0438\u0437\u0430\u0442\u043E\u0440 \u0438\u0441\u043A\u043B\u044E\u0447\u0438\u043B \u0432\u0430\u0441 \u0438\u0437 \u043A\u043E\u043C\u043D\u0430\u0442\u044B");
+      if (other) this.remove(other, "The host removed you from the room");
     } else if (m.type === "cfg" && r.phase === "lobby") {
       r.cfg = settings(m.cfg, this.peers.length);
       this.broadcast();
@@ -15902,9 +15995,9 @@ wss.on("connection", (ws, req) => {
       if (m.type === "resume") {
         p = tokens.get(m.token);
         if (p) p.room.connect(p, ws);
-        else send(ws, { type: "bye", reason: "\u0421\u0435\u0441\u0441\u0438\u044F \u0438\u0441\u0442\u0435\u043A\u043B\u0430. \u041F\u043E\u0434\u043A\u043B\u044E\u0447\u0438\u0442\u0435\u0441\u044C \u043F\u043E \u043A\u043E\u0434\u0443 \u0437\u0430\u043D\u043E\u0432\u043E." });
+        else send(ws, { type: "bye", reason: "Session expired. Enter the room code to rejoin." });
       } else if (m.type === "create") {
-        if (rooms.size >= 128) throw Error("\u041D\u0435\u0442 \u0441\u0432\u043E\u0431\u043E\u0434\u043D\u044B\u0445 \u043A\u043E\u043C\u043D\u0430\u0442");
+        if (rooms.size >= 128) throw Error("No rooms available");
         let code = "";
         do {
           code = Array.from({ length: 6 }, () => "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[(0, import_node_crypto.randomInt)(32)]).join("");
@@ -15912,13 +16005,13 @@ wss.on("connection", (ws, req) => {
         p = new Session(code, m).join(ws, m);
       } else if (m.type === "join") {
         const room = rooms.get(String(m.code).trim().toUpperCase());
-        if (!room) throw Error("\u041A\u043E\u043C\u043D\u0430\u0442\u0430 \u043D\u0435 \u043D\u0430\u0439\u0434\u0435\u043D\u0430. \u041F\u0440\u043E\u0432\u0435\u0440\u044C\u0442\u0435 \u043A\u043E\u0434.");
+        if (!room) throw Error("Room not found. Check the code.");
         p = room.join(ws, m);
       }
     } catch (e) {
       send(ws, {
         type: "error",
-        message: e instanceof Error && !(e instanceof SyntaxError) ? e.message : "\u041D\u0435\u0432\u0435\u0440\u043D\u043E\u0435 \u0441\u043E\u043E\u0431\u0449\u0435\u043D\u0438\u0435"
+        message: e instanceof Error && !(e instanceof SyntaxError) ? e.message : "Invalid message"
       });
     }
   });
@@ -15948,17 +16041,17 @@ async function reportError(err) {
     const url = "http://127.0.0.1:" + port;
     try {
       const response = await fetch(url, { signal: AbortSignal.timeout(1800), redirect: "error" });
-      if (response.ok && response.headers.get("x-virage-build") === "2.0.5-" + host && (await response.text()).includes("<title>\u0412\u0438\u0440\u0430\u0436 \u2014 Kart Club</title>")) {
-        console.log("\u0412\u0418\u0420\u0410\u0416 \u0443\u0436\u0435 \u0437\u0430\u043F\u0443\u0449\u0435\u043D. \u041E\u0442\u043A\u0440\u043E\u0439\u0442\u0435 \u0432 \u0431\u0440\u0430\u0443\u0437\u0435\u0440\u0435 " + url);
+      if (response.ok && response.headers.get("x-virage-build") === "2.0.6-" + host && (await response.text()).includes("<title>Virage \u2014 Kart Club</title>")) {
+        console.log("VIRAGE is already running. Open this address " + url);
         if (host === "0.0.0.0")
-          console.log("\u0414\u043B\u044F \u043F\u043E\u0434\u043A\u043B\u044E\u0447\u0435\u043D\u0438\u044F \u043A\u043E\u043B\u043B\u0435\u0433 \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u0443\u0439\u0442\u0435 \u0430\u0434\u0440\u0435\u0441 \u0438\u0437 \u043E\u043A\u043D\u0430 \u043F\u0435\u0440\u0432\u043E\u0433\u043E \u0441\u0435\u0442\u0435\u0432\u043E\u0433\u043E \u0437\u0430\u043F\u0443\u0441\u043A\u0430.");
-        console.log("\u042D\u0442\u043E \u043E\u043A\u043D\u043E \u043C\u043E\u0436\u043D\u043E \u0437\u0430\u043A\u0440\u044B\u0442\u044C. \u0418\u0433\u0440\u0430 \u043F\u0440\u043E\u0434\u043E\u043B\u0436\u0438\u0442 \u0440\u0430\u0431\u043E\u0442\u0430\u0442\u044C.");
+          console.log("To join over the network, use the address in the first server window.");
+        console.log("You can close this window. The game will keep running.");
         process.exit(10);
       }
     } catch {
     }
-    console.error("\u041F\u043E\u0440\u0442 " + port + " \u0437\u0430\u043D\u044F\u0442. \u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u0434\u0440\u0443\u0433\u043E\u0439 \u043F\u043E\u0440\u0442 \u0447\u0435\u0440\u0435\u0437 \u043F\u0435\u0440\u0435\u043C\u0435\u043D\u043D\u0443\u044E PORT.");
-  } else console.error("\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u0437\u0430\u043F\u0443\u0441\u0442\u0438\u0442\u044C \u0441\u0435\u0440\u0432\u0435\u0440.", err.message);
+    console.error("Port " + port + " is in use. Choose another port with the PORT environment variable.");
+  } else console.error("Server could not start.", err.message);
   process.exit(1);
 }
 wss.on("error", (err) => {
@@ -15990,14 +16083,14 @@ http.listen(port, host, async () => {
       process.exit(1);
     }
   }
-  console.log("\n  \u0412\u0418\u0420\u0410\u0416   /   KART CLUB    2.0.5\n  \u041D\u0430 \u044D\u0442\u043E\u043C \u043A\u043E\u043C\u043F\u044C\u044E\u0442\u0435\u0440\u0435    http://127.0.0.1:" + port);
+  console.log("\n  VIRAGE   /   KART CLUB    2.0.6\n  This computer    http://127.0.0.1:" + port);
   if (host === "0.0.0.0") {
     for (const list of Object.values((0, import_node_os.networkInterfaces)()))
       for (const ip of list || [])
         if (ip.family === "IPv4" && !ip.internal)
-          console.log("  \u0414\u043B\u044F \u0443\u0447\u0430\u0441\u0442\u043D\u0438\u043A\u043E\u0432        http://" + ip.address + ":" + port);
+          console.log("  LAN players        http://" + ip.address + ":" + port);
   }
-  console.log("\n  \u041E\u0441\u0442\u0430\u0432\u044C\u0442\u0435 \u044D\u0442\u043E \u043E\u043A\u043D\u043E \u043E\u0442\u043A\u0440\u044B\u0442\u044B\u043C. \u041E\u0441\u0442\u0430\u043D\u043E\u0432\u043A\u0430 \u0441\u0435\u0440\u0432\u0435\u0440\u0430 Ctrl+C.\n");
+  console.log("\n  Keep this window open. Press Ctrl+C to stop the server.\n");
 });
 /*! Bundled license information:
 

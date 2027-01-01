@@ -1,38 +1,34 @@
-ВИРАЖ • KART CLUB     2.0.5
+VIRAGE  /  KART CLUB  2.0.6
 
-Обновления и готовые архивы
-https://github.com/m4r1ng/virage-kart-play/releases/latest
+Extract the entire ZIP. You need a browser with WebGL 2.
 
-На своём компьютере
+Windows x64
+  Double-click Play.cmd. If the game doesn't open, visit http://127.0.0.1:8087/
+  For friends on your network, run Play-LAN.cmd instead.
+  Share the address marked "LAN players" in the server window.
 
-Распакуйте архив целиком. В Windows откройте папку Virage и запустите
-Play.cmd. В полном архиве для Windows x64 уже есть Node.js.
-Игра откроется в браузере. Если вкладка не появилась, откройте
-http://127.0.0.1:8087/ самостоятельно. Нужен браузер с WebGL 2.
-Выберите «Создать комнату» и добавьте ботов или начните гонку в одиночку.
-Интернет во время локальной игры не требуется.
+macOS, Linux or the smaller Node download
+  Install Node.js 24. Open a terminal in the extracted folder.
+  Run sh Play.sh or sh Play.sh --lan and open the address shown.
+  On Windows, use Play.cmd or Play-LAN.cmd with Node.js installed.
 
-В одной сети
+Choose your language
+  Start in English. Use the globe on the home screen or Settings > Language.
+  Чтобы играть на русском, нажмите English у глобуса и выберите Русский.
+  All 20 languages are included. Your browser remembers your choice.
 
-Организатор запускает Play-LAN.cmd на своём компьютере и создаёт комнату.
-Другие игроки открывают в браузере адрес из строки «Для участников»
-на компьютере организатора, выбирают «Войти по коду» и вводят код комнаты.
-Вторую копию сервера запускать не нужно. Если Windows запросит разрешение,
-давайте доступ только для доверенной частной сети.
+Racing
+  Select Create room, enter your name and choose a track. Leave bots on to
+  race against the computer. Share the room code with your friends.
+  To play across different networks, everyone can use the online game
+  https://virage-kart.onrender.com/ and join the same room there.
 
-Через интернет
+  Drive with WASD or the arrow keys. Hold Space while steering to drift.
+  Release Space when you see sparks to boost. Q or E uses an item.
+  X jumps, Shift does a trick, C changes the camera, Esc opens the menu.
 
-Всем игрокам нужно открыть https://virage-kart.onrender.com/ и использовать
-один код комнаты. Комнаты на этом сайте и на домашнем сервере раздельные.
+Keep the local server window open. Press Ctrl+C to stop the server.
+Restarting the server clears rooms and results.
 
-Архив для своей версии Node.js
-
-Если скачали Virage-2.0.5-Node.zip, установите Node.js 24. В macOS или Linux
-откройте терминал в папке Virage и выполните sh Play.sh для локальной игры
-или sh Play.sh --lan для игры по сети. Откройте показанный адрес.
-В Windows запустите Play.cmd или Play-LAN.cmd.
-
-Не закрывайте окно сервера во время игры. Для остановки нажмите Ctrl+C.
-При перезапуске сервера комнаты и результаты сбрасываются.
-Лицензии библиотек находятся в dist/legal, лицензия комплектного Node.js
-в runtime/LICENSE.txt.
+Downloads and updates
+  https://github.com/m4r1ng/virage-kart-play/releases/latest
